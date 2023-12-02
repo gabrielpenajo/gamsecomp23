@@ -24,7 +24,8 @@ public class RecipeController : MonoBehaviour
         Potion4
     }
 
-    IDictionary<Doers, Func<Items, Items>> transitionTable = new Dictionary<Doers, Func<Items, Items>>();
+    IDictionary<Doers, Func<List<Items>, List<Items>>> transitionTable =
+        new Dictionary<Doers, Func<List<Items>, List<Items>>>();
 
     RecipeController()
     {
@@ -46,7 +47,7 @@ public class RecipeController : MonoBehaviour
         
     }
 
-    public Items CraftFromDoer(Doers doerType, Items itemType)
+    public List<Items> CraftFromDoer(Doers doerType, List<Items> itemType)
     {
         if (transitionTable.ContainsKey(doerType))
         {
@@ -57,7 +58,7 @@ public class RecipeController : MonoBehaviour
         return 0;
     }
 
-    Items HandleWorkbenchRecipe(Items itemType)
+    List<Items> HandleWorkbenchRecipe(List<Items> itemType)
     {
         return itemType;
     }

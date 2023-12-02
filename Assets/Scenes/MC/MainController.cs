@@ -27,7 +27,7 @@ public class MainController : MonoBehaviour
     {
         float yInput = Input.GetAxisRaw("Vertical");
         float xInput = Input.GetAxisRaw("Horizontal");
-        Vector2 moveDirection = new Vector2(xInput, yInput).normalized;
-        rb.velocity = moveDirection * moveSpeed;
+        Vector3 moveDirection = new Vector3(xInput, yInput, 0).normalized;
+        transform.position += moveDirection * (moveSpeed * Time.deltaTime);
     }
 }

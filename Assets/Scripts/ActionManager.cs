@@ -30,7 +30,6 @@ public class ActionManager : MonoBehaviour
     void Update()
     {
         action = Input.GetAxis("Submit");
-        Debug.Log(triggered.Count);
 
         if (action > 0 && pickupTimer >= pickupDelay)
         {

@@ -5,15 +5,26 @@ using UnityEngine;
 public class DOer : MonoBehaviour
 {
     // Start is called before the first frame update
-    GameObject current;
+    Pegavel current;
     [SerializeField] GameObject spawn;
     [SerializeField] RecipeController.Doers doerType;
-    public bool Do(GameObject pegavel)
+        
+    [SerializeField] float timeToExecute;
+    [SerializeField] GameObject progressBarObj;
+    
+    ProgressBar progressBar;
+
+    float timeElapsed;
+    float progress;
+    bool doing;
+    
+    public bool Do(Pegavel pegavel)
     {
         if (current == null)
         {
             current = pegavel;
             MovePegavelToDoer();
+            StartDoing();
             return true;
         }
         else
@@ -22,6 +33,14 @@ public class DOer : MonoBehaviour
         }
     }
 
+    void StartDoing()
+    {
+        doing = true;
+        timeElapsed = 0;
+        progress = 0;
+        progressBar.setVisibility(true);
+
+    }
     void MovePegavelToDoer()
     {
         current.transform.parent = spawn.transform;
@@ -39,12 +58,24 @@ public class DOer : MonoBehaviour
 
     void Start()
     {
-        
+        progressBar = progressBarObj.GetComponent<ProgressBar>();
+        progressBar.setVisibility(false);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (doing)
+        {
+            timeElapsed += Time.deltaTime;
+            progress = timeElapsed / timeToExecute;
+
+            progressBar.setProgress(System.Math.Min(progress*100, 100));
+            if (progress >= 1)
+            {
+                doing = false;
+                progressBar.setVisibility(false);
+            }
+        }
     }
 }

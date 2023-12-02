@@ -18,6 +18,8 @@ public class RecipeController : MonoBehaviour
     public enum Items
     {
         Mushroom,
+        MushroomCozido,
+        MushroomQueimado,
         Potion1,
         Potion2,
         Potion3,

@@ -2,13 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static RecipeController;
 
 public class Pegavel : MonoBehaviour
 {
     // Start is called before the first frame update
     [SerializeField] BoxCollider2D boxCollider2D;
     DOer currentDOer;
-    [SerializeField] RecipeController.Items itemType;
+    [SerializeField] Items itemType;
 
     void Start()
     {

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static RecipeController;
 
 public class DOer : MonoBehaviour
 {
@@ -22,17 +23,72 @@ public class DOer : MonoBehaviour
     {
         if (current == null)
         {
-            current = pegavel;
-            MovePegavelToDoer();
-            StartDoing();
-            return true;
-        }
-        else
+            if (CanDo(pegavel))
+            {
+                current = pegavel;
+                MovePegavelToDoer();
+                List<Items> result = Simulate();
+                if (result != null && result.Count != 0)
+                {
+                    if (result[0] == current.itemType)
+                    {
+                        return true;
+                    } else
+                    {
+                        StartDoing();
+                    }
+
+                }
+                return true;
+            }
+            // There is nothing we can do
+        } else
         {
-            return false;
+            //insta craft + merge
+            if (CanDo(pegavel))
+            {
+                ResetDoing();
+                current.itemType = Simulate(pegavel)[0];
+                pegavel.gameObject.SetActive(false);
+                List<Items> result = Simulate();
+                current.LoadSprite();
+
+            }
         }
+        return false;
     }
 
+    List<Items> Simulate(Pegavel pegavel = null)
+    {
+
+        List<Items> items = new List<Items>();
+
+        if (pegavel != null)
+        {
+            items.Add(pegavel.itemType);
+        }
+
+        if (current != null)
+        {
+            items.Add(current.itemType);
+        }
+        if (RecipeController.rController == null)
+        {
+            Debug.Log("RecipeController is null");
+        }
+        return RecipeController.rController.CraftFromDoer(doerType, items);
+    }
+
+    bool CanDo(Pegavel pegavel)
+    {
+        List<Items> result = Simulate(pegavel);
+
+        if (result != null)
+        {
+            return true;
+        }
+        return false;
+    }
     void StartDoing()
     {
         doing = true;
@@ -54,6 +110,8 @@ public class DOer : MonoBehaviour
     public void ReleasePegavel()
     {
         current = null;
+        ResetDoing();
+
     }
 
     void Start()
@@ -73,14 +131,28 @@ public class DOer : MonoBehaviour
             progressBar.setProgress(System.Math.Min(progress*100, 100));
             if (progress >= 1)
             {
-                doing = false;
-                List<RecipeController.Items> currentItemType = new List<RecipeController.Items>();
-                currentItemType.Add(current.getItemType());
-                RecipeController.Items craftedItem = RecipeController.rController.CraftFromDoer(
-                    doerType, currentItemType)[0];
-                current.setItemType(craftedItem);
-                progressBar.setVisibility(false);
+                ResetDoing();
+                List<Items> result = Simulate();
+                current.itemType = result[0];
+                current.LoadSprite();
+
+                result = Simulate();
+                if (result.Count != 0)
+                {
+                    progressBar.setVisibility(true);
+                    doing = true;
+
+                }
+
             }
         }
+    }
+
+    void ResetDoing()
+    {
+        doing = false;
+        progressBar.setVisibility(false);
+        progress = 0;
+        timeElapsed = 0;
     }
 }

@@ -27,6 +27,9 @@ public class ItemInfo
         itemInfoDict.Add(Items.Mushroom,new ItemInfo(Items.Mushroom, "Mushroom", "Sprites/mushroom", "mushroom_0", Color.white));
         itemInfoDict.Add(Items.MushroomCozido, new ItemInfo(Items.MushroomCozido, "Mushroom Cozido", "Sprites/mushroom", "mushroom_0", Color.red));
         itemInfoDict.Add(Items.MushroomQueimado, new ItemInfo(Items.MushroomQueimado, "Mushroom Queimado", "Sprites/mushroom", "mushroom_0", Color.black));
+        itemInfoDict.Add(Items.Potion1, new ItemInfo(Items.Potion1, "Potion 1", "Sprites/potion", "potion_0", Color.white));
+        itemInfoDict.Add(Items.Potion2, new ItemInfo(Items.Potion2, "Potion 2", "Sprites/potion", "potion_2", Color.white));
+        //TODO continuar settando os assets
         return itemInfoDict[item];
     }
 }

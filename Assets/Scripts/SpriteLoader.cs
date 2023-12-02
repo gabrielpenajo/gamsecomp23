@@ -9,7 +9,12 @@ public class SpriteLoader : MonoBehaviour
     ItemInfo itemInfo;
     void Start()
     {
-        pegavel = gameObject.GetComponent<Pegavel>(); 
+       LoadSprite();
+    }
+
+    public void LoadSprite()
+    {
+        pegavel = gameObject.GetComponent<Pegavel>();
         spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
         itemInfo = ItemInfo.GetItemInfo(pegavel.itemType);
         Sprite[] loadedSprites = Resources.LoadAll<Sprite>(itemInfo.filePath);

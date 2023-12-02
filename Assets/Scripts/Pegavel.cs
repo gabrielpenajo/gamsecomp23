@@ -9,7 +9,7 @@ public class Pegavel : MonoBehaviour
     // Start is called before the first frame update
     [SerializeField] BoxCollider2D boxCollider2D;
     DOer currentDOer;
-    [SerializeField] Items itemType;
+    [SerializeField] public Items itemType;
 
     void Start()
     {
@@ -66,5 +66,11 @@ public class Pegavel : MonoBehaviour
     bool VerifyCollision(Collider2D collider1, Collider2D collider2)
     {
         return collider1.bounds.Intersects(collider2.bounds);
+    }
+
+    public void LoadSprite()
+    {
+        SpriteLoader loader = gameObject.GetComponent<SpriteLoader>();
+        loader.LoadSprite();
     }
 }

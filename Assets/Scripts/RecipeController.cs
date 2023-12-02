@@ -55,7 +55,7 @@ public class RecipeController : MonoBehaviour
             Debug.Log(craftedItem);
             return craftedItem;
         }
-        return 0;
+        return new List<Items>();
     }
 
     List<Items> HandleWorkbenchRecipe(List<Items> itemType)

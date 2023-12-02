@@ -629,7 +629,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9552a22a0f2579140900bf487443302b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  character: {fileID: 0}
   rb: {fileID: 686612140}
   moveSpeed: 7.5
 --- !u!212 &686612138
@@ -2381,7 +2380,7 @@ MonoBehaviour:
   spawn: {fileID: 1985432395}
   doerType: 0
   timeToExecute: 10
-  progressBarObj: {fileID: 0}
+  progressBarObj: {fileID: 697270350}
 --- !u!50 &1352646931
 Rigidbody2D:
   serializedVersion: 4

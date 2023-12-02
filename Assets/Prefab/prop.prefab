@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6287416310895079461}
   - component: {fileID: 6835974970046815762}
   - component: {fileID: 1988826113535055198}
+  - component: {fileID: 4698503513043024338}
   m_Layer: 0
   m_Name: prop
   m_TagString: pegavel
@@ -158,3 +159,16 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &4698503513043024338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1016583495899541360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd972c76c95e6d043b87de618347fb76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  boxCollider2D: {fileID: 6835974970046815762}

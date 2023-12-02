@@ -1,0 +1,57 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public class Pegavel : MonoBehaviour
+{
+    // Start is called before the first frame update
+    [SerializeField] BoxCollider2D boxCollider2D;
+    DOer currentDOer;
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void UnDo()
+    {
+        if (currentDOer != null)
+        {
+            currentDOer.ReleasePegavel();
+            currentDOer = null;
+        }
+    }
+
+    public void OnMouseUp()
+    {
+        
+    }
+
+    public void Search()
+    {
+        // Check for objects in the box collider
+
+        List<GameObject> Doers = GameObject.FindGameObjectsWithTag("DOer").ToList();
+        for (int i = 0; i < Doers.Count; i++)
+        {
+            if (VerifyCollision(Doers[i].GetComponent<BoxCollider2D>(), boxCollider2D))
+            { DOer doer = Doers[i].GetComponent<DOer>();
+                if (doer.Do(gameObject))
+                {
+                    currentDOer = doer;
+                    break;
+                }
+            } 
+        }
+    }
+    bool VerifyCollision(Collider2D collider1, Collider2D collider2)
+    {
+        return collider1.bounds.Intersects(collider2.bounds);
+    }
+}

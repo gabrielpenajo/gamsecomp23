@@ -22,7 +22,6 @@ public class ActionManager : MonoBehaviour
         if (pickupTimer < pickupDelay)
         {
             pickupTimer += Time.fixedDeltaTime;
-            Debug.Log(pickupTimer);
         }
       
     }
@@ -31,11 +30,12 @@ public class ActionManager : MonoBehaviour
     void Update()
     {
         action = Input.GetAxis("Submit");
+        Debug.Log(triggered.Count);
+
         if (action > 0 && pickupTimer >= pickupDelay)
         {
             
             triggered.Sort((x, y) => x.transform.position.x.CompareTo(y.transform.position.x));
-            Debug.Log(triggered.Count);
             if (hold == null && triggered.Count > 0)
             {
                 pickupTimer = 0f;
@@ -47,7 +47,7 @@ public class ActionManager : MonoBehaviour
                 hold.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
                 hold.GetComponent<Rigidbody2D>().angularVelocity = 0;
                 hold.GetComponent<Rigidbody2D>().freezeRotation = true;
-                hold.GetComponent<Collider2D>().enabled = false;
+                hold.GetComponent<Pegavel>().UnDo();
 
             }
             else
@@ -57,8 +57,16 @@ public class ActionManager : MonoBehaviour
                     pickupTimer = 0f;
                     hold.transform.parent = null;
                     hold.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
-                    hold.GetComponent<Collider2D>().enabled = true;
-                    triggered.Add(hold);
+                    Collider2D holdColl = hold.GetComponent<Collider2D>();
+                    holdColl.enabled = true;
+                    if (!triggered.Contains(hold) && VerifyCollision(boxCollider2D, holdColl))
+                    {
+                        triggered.Add(hold);
+                    } else if (triggered.Contains(hold) && !VerifyCollision(boxCollider2D, holdColl))
+                    {
+                        triggered.Remove(hold);
+                    }
+                    hold.GetComponent<Pegavel>().Search();
                     hold = null;
                 }
             }
@@ -74,10 +82,7 @@ public class ActionManager : MonoBehaviour
         {
             triggered.Add(collision.gameObject);
         }
-        else
-        {
-            Debug.Log(collision.gameObject.tag);
-        }
+
     }
 
     private void OnTriggerExit2D(Collider2D collision)
@@ -86,5 +91,10 @@ public class ActionManager : MonoBehaviour
         {
             triggered.Remove(collision.gameObject);
         }
+    }
+
+    bool VerifyCollision(Collider2D collider1, Collider2D collider2)
+    {
+        return collider1.bounds.Intersects(collider2.bounds);
     }
 }

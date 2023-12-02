@@ -175,10 +175,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4698503513043024338, guid: e327d39a59002ec44b57c4fc2f830629, type: 3}
+      propertyPath: itemType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6287416310895079461, guid: e327d39a59002ec44b57c4fc2f830629, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 301199962, guid: a9c8930cd80358e4b9f3ac8cee281adc, type: 3}
+    - target: {fileID: 6287416310895079461, guid: e327d39a59002ec44b57c4fc2f830629, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6287416310895079461, guid: e327d39a59002ec44b57c4fc2f830629, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6287416310895079461, guid: e327d39a59002ec44b57c4fc2f830629, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6287416310895079461, guid: e327d39a59002ec44b57c4fc2f830629, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1016583495899541360, guid: e327d39a59002ec44b57c4fc2f830629, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1348713265}
   m_SourcePrefab: {fileID: 100100000, guid: e327d39a59002ec44b57c4fc2f830629, type: 3}
 --- !u!1 &180321656
 GameObject:
@@ -2232,6 +2259,23 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1348713259 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1016583495899541360, guid: e327d39a59002ec44b57c4fc2f830629, type: 3}
+  m_PrefabInstance: {fileID: 56106437}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1348713265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1348713259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dd25e70109cb1346b1879b68cf8e844, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1352646926
 GameObject:
   m_ObjectHideFlags: 0

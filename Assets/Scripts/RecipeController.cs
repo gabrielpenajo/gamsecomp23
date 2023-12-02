@@ -18,6 +18,8 @@ public class RecipeController : MonoBehaviour
     public enum Items
     {
         Mushroom,
+        MushroomCozido,
+        MushroomQueimado,
         Potion1,
         Potion2,
         Potion3,
@@ -52,7 +54,6 @@ public class RecipeController : MonoBehaviour
         if (transitionTable.ContainsKey(doerType))
         {
             var craftedItem = transitionTable[doerType](itemType);
-            Debug.Log(craftedItem);
             return craftedItem;
         }
         return new List<Items>();

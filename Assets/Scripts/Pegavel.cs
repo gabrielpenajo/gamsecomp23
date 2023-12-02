@@ -8,7 +8,8 @@ public class Pegavel : MonoBehaviour
     // Start is called before the first frame update
     [SerializeField] BoxCollider2D boxCollider2D;
     DOer currentDOer;
-    int itemType;
+    [SerializeField] RecipeController.Items itemType;
+
     void Start()
     {
         
@@ -18,6 +19,16 @@ public class Pegavel : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void setItemType(RecipeController.Items _itemType)
+    {
+        itemType = _itemType;
+    }
+
+    public RecipeController.Items getItemType()
+    {
+        return itemType;
     }
 
     public void UnDo()

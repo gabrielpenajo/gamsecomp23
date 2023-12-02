@@ -52,7 +52,6 @@ public class RecipeController : MonoBehaviour
         if (transitionTable.ContainsKey(doerType))
         {
             var craftedItem = transitionTable[doerType](itemType);
-            Debug.Log(craftedItem);
             return craftedItem;
         }
         return new List<Items>();

@@ -74,6 +74,11 @@ public class DOer : MonoBehaviour
             if (progress >= 1)
             {
                 doing = false;
+                List<RecipeController.Items> currentItemType = new List<RecipeController.Items>();
+                currentItemType.Add(current.getItemType());
+                RecipeController.Items craftedItem = RecipeController.rController.CraftFromDoer(
+                    doerType, currentItemType)[0];
+                current.setItemType(craftedItem);
                 progressBar.setVisibility(false);
             }
         }

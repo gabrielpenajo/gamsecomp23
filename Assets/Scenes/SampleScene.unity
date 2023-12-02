@@ -571,7 +571,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9552a22a0f2579140900bf487443302b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfrevGaiudo: {fileID: 686612135}
+  character: {fileID: 0}
   rb: {fileID: 686612140}
   moveSpeed: 7.5
 --- !u!212 &686612138

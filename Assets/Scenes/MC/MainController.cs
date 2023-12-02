@@ -5,8 +5,7 @@ using UnityEngine;
 
 public class MainController : MonoBehaviour
 {
-    [SerializeField]
-    private GameObject character;
+
     [SerializeField]
     private Rigidbody2D rb;
     [SerializeField]

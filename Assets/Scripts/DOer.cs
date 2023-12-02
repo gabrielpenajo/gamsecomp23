@@ -7,7 +7,7 @@ public class DOer : MonoBehaviour
     // Start is called before the first frame update
     GameObject current;
     [SerializeField] GameObject spawn;
-    [SerializeField] int doerType;
+    [SerializeField] RecipeController.Doers doerType;
     public bool Do(GameObject pegavel)
     {
         if (current == null)

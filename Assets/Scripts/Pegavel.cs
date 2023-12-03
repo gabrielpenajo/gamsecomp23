@@ -51,6 +51,7 @@ public class Pegavel : MonoBehaviour
         // Check for objects in the box collider
 
         List<GameObject> Doers = GameObject.FindGameObjectsWithTag("DOer").ToList();
+        Doers.Sort((x, y) => Vector2.Distance(x.transform.position, this.transform.position).CompareTo(Vector2.Distance(y.transform.position, this.transform.position)));
         for (int i = 0; i < Doers.Count; i++)
         {
             if (VerifyCollision(Doers[i].GetComponent<BoxCollider2D>(), boxCollider2D))

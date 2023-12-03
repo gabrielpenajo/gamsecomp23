@@ -1810,6 +1810,7 @@ GameObject:
   - component: {fileID: 686612144}
   - component: {fileID: 686612143}
   - component: {fileID: 686612145}
+  - component: {fileID: 686612146}
   m_Layer: 0
   m_Name: MC
   m_TagString: Untagged
@@ -1942,7 +1943,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 8, y: 8, z: 8}
+  m_LocalScale: {x: 5.7, y: 5.7, z: 5.7}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -2247,6 +2248,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &686612146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686612135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76a74bf3ad139194dba9e6cbc30d91b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &721843926
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2326,6 +2339,10 @@ PrefabInstance:
     - target: {fileID: 7205328257284794422, guid: 72f61deffb29d154398a0cd90deb28f8, type: 3}
       propertyPath: m_Name
       value: Recipe
+      objectReference: {fileID: 0}
+    - target: {fileID: 7205328257284794422, guid: 72f61deffb29d154398a0cd90deb28f8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8570601720346751486, guid: 72f61deffb29d154398a0cd90deb28f8, type: 3}
       propertyPath: item
@@ -7797,6 +7814,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Recipe (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 7205328257284794422, guid: 72f61deffb29d154398a0cd90deb28f8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8570601720346751486, guid: 72f61deffb29d154398a0cd90deb28f8, type: 3}
       propertyPath: item
       value: 5
@@ -10364,6 +10385,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Recipe (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7205328257284794422, guid: 72f61deffb29d154398a0cd90deb28f8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8570601720346751486, guid: 72f61deffb29d154398a0cd90deb28f8, type: 3}
       propertyPath: item
       value: 5
@@ -11599,6 +11624,10 @@ PrefabInstance:
     - target: {fileID: 7205328257284794422, guid: 72f61deffb29d154398a0cd90deb28f8, type: 3}
       propertyPath: m_Name
       value: Recipe (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7205328257284794422, guid: 72f61deffb29d154398a0cd90deb28f8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8570601720346751486, guid: 72f61deffb29d154398a0cd90deb28f8, type: 3}
       propertyPath: item

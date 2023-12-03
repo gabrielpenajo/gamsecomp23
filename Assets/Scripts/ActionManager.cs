@@ -35,7 +35,7 @@ public class ActionManager : MonoBehaviour
         if (action > 0 && pickupTimer >= pickupDelay)
         {
             
-            triggered.Sort((x, y) => x.transform.position.x.CompareTo(y.transform.position.x));
+            triggered.Sort((x, y) => Vector2.Distance(x.transform.position, this.transform.position).CompareTo(Vector2.Distance(y.transform.position, this.transform.position)));
             if (hold == null && triggered.Count > 0)
             {
                 pickupTimer = 0f;

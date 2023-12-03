@@ -29,6 +29,7 @@ public class Gerente : MonoBehaviour
         PedidosController.gerente = this;
         Textos = new List<TextMeshProUGUI> { Text1, Text2, Text3, Text4};
         Sprites = new List<SpriteLoader> { SpriteLoader1, SpriteLoader2, SpriteLoader3, SpriteLoader4 };
+        Atualiza();
     }
 
     public void Atualiza()

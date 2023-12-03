@@ -47,7 +47,7 @@ public class RecipeController : MonoBehaviour
         transitionTable.Add(Doers.Workbench, HandleWorkbenchRecipe);
         transitionTable.Add(Doers.Stove, HandleStoveRecipe);
         transitionTable.Add(Doers.Cauldron, HandleCauldronRecipe);
-        transitionTable.Add(Doers.Cauldron, HandleSinkRecipe);
+        transitionTable.Add(Doers.Sink, HandleSinkRecipe);
     }
 
     private List<Items> HandleStoveRecipe(List<Items> list)
@@ -99,7 +99,7 @@ public class RecipeController : MonoBehaviour
                 case Items.MushroomNaoAzul:
                     return new List<Items> { Items.MushroomAzul };
                 default:
-                    return null;
+                    return new List<Items> { Items.PotionEstragado };
             }
 
         }

@@ -139,8 +139,10 @@ public class DOer : MonoBehaviour
         {
             timeElapsed += Time.deltaTime;
             progress = timeElapsed / timeToExecute;
-
             progressBar.setProgress(System.Math.Min(progress*100, 100));
+
+
+            // Finished
             if (progress >= 1)
             {
                 ResetDoing();
@@ -160,8 +162,8 @@ public class DOer : MonoBehaviour
                     if (result != null && ((result.Count != 0 && result[0] != current.itemType)
                         || result.Count == 0))
                     {
-                        progressBar.setVisibility(true);
-                        doing = true;
+
+                        StartDoing();
 
                     }
                 }

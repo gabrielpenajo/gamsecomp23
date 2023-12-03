@@ -41,7 +41,6 @@ public class Gerente : MonoBehaviour
                 Sprites[i].gameObject.SetActive(false);
             } else
             {
-                Debug.Log(PedidosController.pedidos.Count);
                 Textos[i].text = (PedidosController.pedidos[i].tempoEsperando.ToString(".") + " s");
                 Sprites[i].item = PedidosController.pedidos[i].pedido;
                 Sprites[i].LoadImage();

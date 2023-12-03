@@ -13,6 +13,10 @@ public class MainController : MonoBehaviour
     float moveSpeed = 1.0f;
     [SerializeField]
     public GameObject bg;
+    
+    [SerializeField] private AudioSource walkSoundEffect;
+    
+    private bool _walking = false;
 
     // Start is called before the first frame update
     void Start()
@@ -27,13 +31,29 @@ public class MainController : MonoBehaviour
     }
     
     void FixedUpdate() {
-        HandleMovement(); 
+        HandleMovement();
+        if (_walking && !walkSoundEffect.isPlaying)
+        {
+            walkSoundEffect.Play();
+        } else if (!_walking)
+        {
+            walkSoundEffect.Stop();
+        }
     }
     private void HandleMovement()
     {
         float yInput = Input.GetAxisRaw("Vertical");
         float xInput = Input.GetAxisRaw("Horizontal");
         Vector3 moveDirection = new Vector3(xInput, yInput, 0).normalized;
+        if (moveDirection != Vector3.zero)
+        {
+            _walking = true;
+        }
+        else
+        {
+            _walking = false;
+        }
+        
         rb.MovePosition(transform.position + moveDirection * (moveSpeed * Time.fixedDeltaTime));
 
     }

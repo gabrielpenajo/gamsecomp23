@@ -97,7 +97,6 @@ public class ActionManager : MonoBehaviour
     private void OnTriggerExit2D(Collider2D collision)
     {
 
-        Debug.Log(collision.gameObject.tag);
 
         if (collision.gameObject.tag == "pegavel" && triggered.Contains(collision.gameObject))
         {
@@ -109,7 +108,6 @@ public class ActionManager : MonoBehaviour
 
     bool VerifyCollision(Collider2D collider1, Collider2D collider2)
     {
-        Debug.Log(collider1.bounds.Intersects(collider2.bounds));
         return collider1.bounds.Intersects(collider2.bounds);
     }
 }

@@ -57,11 +57,9 @@ public class Fantasma : MonoBehaviour
         if (alvo != null)
         {
         direction = (alvo.transform.position - transform.position);
-        Debug.Log("Decided " + alvo.name + " "+ System.Math.Abs(direction.magnitude));
 
         } else
         {
-            Debug.Log("Decided null");
         }
     }
 
@@ -89,7 +87,6 @@ public class Fantasma : MonoBehaviour
             {
                 direction = direction.normalized;
             }
-            Debug.Log(direction);
             gameObject.transform.position += (Vector3)direction * speed * Time.deltaTime;
 
         } else

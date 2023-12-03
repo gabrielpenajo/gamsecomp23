@@ -9,8 +9,7 @@ public class Pegavel : MonoBehaviour
     // Start is called before the first frame update
     [SerializeField] BoxCollider2D boxCollider2D;
     DOer currentDOer;
-    [SerializeField] Items itemType;
-
+    [SerializeField] public Items itemType;
     void Start()
     {
         

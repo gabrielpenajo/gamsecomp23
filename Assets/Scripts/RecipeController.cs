@@ -28,6 +28,13 @@ public class RecipeController : MonoBehaviour
         Potion4
     }
 
+    public enum ItemState
+    {
+        Cru,
+        Cozido,
+        Queimado
+    }
+
     IDictionary<Doers, Func<List<Items>, List<Items>>> transitionTable =
         new Dictionary<Doers, Func<List<Items>, List<Items>>>();
 
@@ -41,22 +48,23 @@ public class RecipeController : MonoBehaviour
     {
         if (list.Count == 1)
         {
-            if (list[0] == Items.Mushroom)
+            switch (list[0])
             {
-                return new List<Items> { Items.MushroomCozido };
-            } else if (list[0] == Items.MushroomCozido)
-            {
-                return new List<Items> { Items.MushroomQueimado };
-            }
-            else
-            {
-                return list;
+                case Items.Mushroom:
+                    return new List<Items> { Items.MushroomCozido };
+                case Items.MushroomCozido:
+                    return new List<Items> { Items.MushroomQueimado };
+                case Items.Potion2:
+                    return new List<Items> { Items.Potion3 };
+                case Items.Potion3:
+                    return new List<Items>();
+                default:
+                    return list;
             }
 
         } else if (list.Count == 2)
         {
-            if (list[0] == Items.Mushroom && list[1] == Items.Potion1 ||
-                list[1] == Items.Mushroom && list[0] == Items.Potion1)
+            if (list.Contains(Items.Mushroom) && list.Contains(Items.Potion1))
             {
                 return new List<Items> { Items.Potion2 };
             }
@@ -86,7 +94,7 @@ public class RecipeController : MonoBehaviour
             var craftedItem = transitionTable[doerType](itemType);
             return craftedItem;
         }
-        return new List<Items>();
+        return itemType;
     }
 
     List<Items> HandleWorkbenchRecipe(List<Items> itemType)

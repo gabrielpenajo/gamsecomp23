@@ -28,9 +28,9 @@ public class DOer : MonoBehaviour
                 current = pegavel;
                 MovePegavelToDoer();
                 List<Items> result = Simulate();
-                if (result != null && result.Count != 0)
+                if (result != null)
                 {
-                    if (result[0] == current.itemType)
+                    if (result.Count > 0 && result[0] == current.itemType)
                     {
                         return true;
                     } else
@@ -52,6 +52,18 @@ public class DOer : MonoBehaviour
                 pegavel.gameObject.SetActive(false);
                 List<Items> result = Simulate();
                 current.LoadSprite();
+                if (result != null)
+                {
+                    if (result.Count > 0 && result[0] == current.itemType)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        StartDoing();
+                    }
+                    return true;
+                }
 
             }
         }
@@ -60,7 +72,7 @@ public class DOer : MonoBehaviour
 
     List<Items> Simulate(Pegavel pegavel = null)
     {
-
+       
         List<Items> items = new List<Items>();
 
         if (pegavel != null)
@@ -133,16 +145,27 @@ public class DOer : MonoBehaviour
             {
                 ResetDoing();
                 List<Items> result = Simulate();
-                current.itemType = result[0];
-                current.LoadSprite();
-
-                result = Simulate();
-                if (result.Count != 0)
+                if (result.Count == 0)
                 {
-                    progressBar.setVisibility(true);
-                    doing = true;
+                    // Caso da lixeira
+                    current.gameObject.SetActive(false);
+                    current = null;
 
                 }
+                else
+                {
+                    current.itemType = result[0];
+                    current.LoadSprite();
+                    result = Simulate();
+                    if (result != null && ((result.Count != 0 && result[0] != current.itemType)
+                        || result.Count == 0))
+                    {
+                        progressBar.setVisibility(true);
+                        doing = true;
+
+                    }
+                }
+                
 
             }
         }

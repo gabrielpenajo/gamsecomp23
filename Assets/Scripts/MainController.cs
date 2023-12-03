@@ -13,8 +13,6 @@ public class MainController : MonoBehaviour
     float moveSpeed = 1.0f;
     [SerializeField]
     public GameObject bg;
-    [SerializeField]
-    private Vector3 _boundSize;
 
     // Start is called before the first frame update
     void Start()
@@ -37,11 +35,7 @@ public class MainController : MonoBehaviour
         float xInput = Input.GetAxisRaw("Horizontal");
         Vector3 moveDirection = new Vector3(xInput, yInput, 0).normalized;
         rb.MovePosition(transform.position + moveDirection * (moveSpeed * Time.fixedDeltaTime));
-    }
-    
-    void OnCollisionEnter(Collision collision)
-    {
-        print("Bati aiai");
 
     }
+
 }

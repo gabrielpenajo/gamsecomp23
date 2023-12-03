@@ -86,7 +86,6 @@ public class DOer : MonoBehaviour
         }
         if (RecipeController.rController == null)
         {
-            Debug.Log("RecipeController is null");
         }
         return RecipeController.rController.CraftFromDoer(doerType, items);
     }

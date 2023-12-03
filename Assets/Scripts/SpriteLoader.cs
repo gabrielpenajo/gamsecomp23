@@ -10,10 +10,14 @@ public class SpriteLoader : MonoBehaviour
     [SerializeField]  public Items item;
     [SerializeField]  SpriteRenderer spriteRenderer;
     [SerializeField]  UnityEngine.UI.Image imageRenderer;
+
+    static Sprite[] sprites;
+
     ItemInfo itemInfo;
     void Start()
     {
-
+        if (sprites == null)
+            sprites = Resources.LoadAll<Sprite>("Sprites");
         if (spriteRenderer == null)
         {
             try
@@ -54,7 +58,7 @@ public class SpriteLoader : MonoBehaviour
     public void LoadImage()
     {
         itemInfo = ItemInfo.GetItemInfo(item);
-        Sprite[] loadedSprites = Resources.LoadAll<Sprite>(itemInfo.filePath);
+        Sprite[] loadedSprites = sprites;//Resources.LoadAll<Sprite>(itemInfo.filePath);
         if (loadedSprites.Length != 0)
         {
             for (int i = 0; i < loadedSprites.Length; i++)
@@ -66,7 +70,6 @@ public class SpriteLoader : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log(loadedSprites[i].name);
                 }
             }
         }
@@ -79,7 +82,7 @@ public class SpriteLoader : MonoBehaviour
         pegavel = gameObject.GetComponent<Pegavel>();
         itemInfo = ItemInfo.GetItemInfo(pegavel.itemType);
 
-        Sprite[] loadedSprites = Resources.LoadAll<Sprite>(itemInfo.filePath);
+        Sprite[] loadedSprites = sprites;//Resources.LoadAll<Sprite>(itemInfo.filePath);
         if (loadedSprites.Length != 0)
         {
             for (int i = 0; i < loadedSprites.Length; i++)
@@ -91,7 +94,6 @@ public class SpriteLoader : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log(loadedSprites[i].name);
                 }
             }
         }

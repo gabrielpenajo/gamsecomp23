@@ -111,7 +111,7 @@ public class DOer : MonoBehaviour
     void MovePegavelToDoer()
     {
         current.transform.parent = spawn.transform;
-        current.transform.position = spawn.transform.position;
+        current.transform.position = 1*spawn.transform.position;
         current.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
         current.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
         current.GetComponent<Rigidbody2D>().angularVelocity = 0;

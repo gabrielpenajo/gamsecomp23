@@ -12,42 +12,35 @@ public class Produtor : MonoBehaviour
 
     float timer = 0;
     GameObject current;
+    Collider2D boxCollider;
 
 
     void Start()
     {
-        
+        boxCollider = GetComponent<Collider2D>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        timer += Time.deltaTime;
-        if (timer > taxaDeProdução)
-        {
-            timer = 0;
-            Produzir();
-        }
+        Produzir();
     }
 
     void Produzir()
     {
 
-        if (current != null)
+        if (current != null && !transform.position.Equals(current.transform.position))
         {
-            Debug.Log((current.transform.position - transform.position).magnitude);
-            if ((current.transform.position - gameObject.transform.position).magnitude > 1)
-            {
-                current = null;
-            }
+            current = null;
         }
-
 
         if (current == null)
         {
-            current = Instantiate(prefab, transform);
+            current = Instantiate(prefab);
             current.GetComponent<Pegavel>().itemType = tipo;
-            current.transform.position = transform.position;
+            current.transform.position = 1 * transform.position;
+            current.GetComponent<SpriteLoader>().LoadSprite();
         }
     }
+
 }

@@ -79,7 +79,7 @@ public class NPCSpawn : MonoBehaviour
             cliente.center = center;
             cliente.spawn = gameObject;
             cliente.timeToWait = pedidos[0].timeToWait;
-            NPC.transform.position = transform.position;
+            NPC.transform.position = 1 * transform.position;
             pedidos.RemoveAt(0);
         }
         if (pedidos.Count == 0)

@@ -38,15 +38,25 @@ public class NPCSpawn : MonoBehaviour
         {
             pedidos = new List<SpawnPedido>
             {
-                new SpawnPedido(0, Items.Mushroom, 30),
+                new SpawnPedido(0, Items.Potion1, 20),
+                new SpawnPedido(0, Items.MushroomAzul, 15),
+                new SpawnPedido(10, Items.Potion1, 20),
+                new SpawnPedido(20, Items.Potion2, 30),
+                new SpawnPedido(30, Items.Potion2, 30),
+                new SpawnPedido(35, Items.Potion1, 20),
+                new SpawnPedido(35, Items.MushroomAzul, 15)
             };
-        }else
+        } else
         {
             pedidos = new List<SpawnPedido>
                 {
-                    new SpawnPedido(0, Items.Mushroom, 30),
-                    new SpawnPedido(10, Items.Mushroom, 30),
-                    new SpawnPedido(30, Items.Mushroom, 30),
+                    new SpawnPedido(0, Items.MushroomAzul, 15),
+                    new SpawnPedido(0, Items.Potion1, 20),
+                    new SpawnPedido(10, Items.MushroomAzul, 15),
+                    new SpawnPedido(20, Items.Potion1, 20),
+                    new SpawnPedido(20, Items.Potion2, 30),
+                    new SpawnPedido(30, Items.Potion1, 20),
+                    new SpawnPedido(40, Items.MushroomAzul, 15),
                 };
         }
        

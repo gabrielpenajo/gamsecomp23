@@ -1764,6 +1764,7 @@ GameObject:
   - component: {fileID: 686612142}
   - component: {fileID: 686612144}
   - component: {fileID: 686612143}
+  - component: {fileID: 686612145}
   m_Layer: 0
   m_Name: MC
   m_TagString: Untagged
@@ -1832,6 +1833,8 @@ MonoBehaviour:
   moveSpeed: 7.5
   bg: {fileID: 1491632372}
   walkSoundEffect: {fileID: 686612143}
+  sr: {fileID: 686612138}
+  anim: {fileID: 686612145}
 --- !u!212 &686612138
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2178,6 +2181,27 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!95 &686612145
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686612135}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d35ae2a0498d6ae43b635b60d98f0518, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &728651474
 PrefabInstance:
   m_ObjectHideFlags: 0

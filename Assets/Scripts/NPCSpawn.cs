@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static RecipeController;
 
@@ -9,6 +10,8 @@ public class NPCSpawn : MonoBehaviour
     [SerializeField] GameObject NPCPrefab;
     [SerializeField] GameObject center;
     [SerializeField] int Case;
+
+    private List<Sprite> sprites; 
 
     float time = 0;
 
@@ -30,6 +33,7 @@ public class NPCSpawn : MonoBehaviour
 
     void Start()
     {
+        sprites = Resources.LoadAll<Sprite>("Sprites/Characters/NPC/NPC").ToList<Sprite>();
         if (Case == 0)
         {
             pedidos = new List<SpawnPedido>
@@ -58,6 +62,8 @@ public class NPCSpawn : MonoBehaviour
         if (pedidos.Count > 0 && time >= pedidos[0].spawnTime)
         {
             GameObject NPC = Instantiate(NPCPrefab, transform.position, Quaternion.identity);
+            SpriteRenderer spriteRenderer = NPC.GetComponent<SpriteRenderer>();
+            spriteRenderer.sprite = sprites[Random.Range(0, sprites.Count)];
             Cliente cliente = NPC.GetComponent<Cliente>();
             cliente.pedido = pedidos[0].pedido;
             cliente.center = center;

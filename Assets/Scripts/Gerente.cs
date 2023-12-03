@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using static System.Net.Mime.MediaTypeNames;
 
@@ -41,7 +42,7 @@ public class Gerente : MonoBehaviour
             } else
             {
                 Debug.Log(PedidosController.pedidos.Count);
-                Textos[i].text = PedidosController.pedidos[i].tempoEsperando.ToString(".0#") + " s";
+                Textos[i].text = (PedidosController.pedidos[i].tempoEsperando.ToString(".") + " s");
                 Sprites[i].item = PedidosController.pedidos[i].pedido;
                 Sprites[i].LoadImage();
                 Sprites[i].gameObject.SetActive(true);

@@ -28,6 +28,13 @@ public class RecipeController : MonoBehaviour
         Potion4
     }
 
+    public enum ItemState
+    {
+        Cru,
+        Cozido,
+        Queimado
+    }
+
     IDictionary<Doers, Func<List<Items>, List<Items>>> transitionTable =
         new Dictionary<Doers, Func<List<Items>, List<Items>>>();
 
@@ -55,8 +62,7 @@ public class RecipeController : MonoBehaviour
 
         } else if (list.Count == 2)
         {
-            if (list[0] == Items.Mushroom && list[1] == Items.Potion1 ||
-                list[1] == Items.Mushroom && list[0] == Items.Potion1)
+            if (list.Contains(Items.Mushroom) && list.Contains(Items.Potion1))
             {
                 return new List<Items> { Items.Potion2 };
             }

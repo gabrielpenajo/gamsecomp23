@@ -10,6 +10,7 @@ public class ActionManager : MonoBehaviour
     GameObject hold;
     [SerializeField] float pickupDelay;
     float pickupTimer = 0f;
+    [SerializeField] private AudioSource pickSoundEffect;
 
     float action;
     void Start()
@@ -47,6 +48,7 @@ public class ActionManager : MonoBehaviour
                 hold.GetComponent<Rigidbody2D>().angularVelocity = 0;
                 hold.GetComponent<Rigidbody2D>().freezeRotation = true;
                 hold.GetComponent<Pegavel>().UnDo();
+                pickSoundEffect.Play();
 
             }
             else

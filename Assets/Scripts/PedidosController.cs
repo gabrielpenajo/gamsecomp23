@@ -6,7 +6,7 @@ using static RecipeController;
 
 public class PedidosController : MonoBehaviour
 {
-
+    public static Gerente gerente;
     public static PedidosController rController = null;
 
     public static List<Pedido> pedidos = new List<Pedido>();
@@ -19,6 +19,7 @@ public class PedidosController : MonoBehaviour
     {
         pedidos.Add(new Pedido(pedido, cliente, tempo));
         pedidos.Sort((x, y) => x.tempoEsperando.CompareTo(y.tempoEsperando));
+        gerente.Atualiza();
     }
 
     void Start()
@@ -40,14 +41,13 @@ public class PedidosController : MonoBehaviour
                 pedidos[i].cliente.Expirou();
                 pedidos.RemoveAt(i);
             }
+            gerente.Atualiza();
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         GameObject item = collision.gameObject;
-        Debug.Log("Colidiu");
-        Debug.Log(item.tag);
         if (item.tag == "pegavel")
         {
             item.tag = "pedido";
@@ -60,8 +60,10 @@ public class PedidosController : MonoBehaviour
                     pedidos[i].cliente.TaPronto(item);
                     pedidos.RemoveAt(i);
                     break;
+
                 }
             }
+            gerente.Atualiza();
         }
     }
 

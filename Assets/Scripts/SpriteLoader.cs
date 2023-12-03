@@ -1,22 +1,84 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UIElements;
+using static RecipeController;
 
 public class SpriteLoader : MonoBehaviour
 {
     // Start is called before the first frame update
     Pegavel pegavel;
-    SpriteRenderer spriteRenderer;
+    [SerializeField]  public Items item;
+    [SerializeField]  SpriteRenderer spriteRenderer;
+    [SerializeField]  UnityEngine.UI.Image imageRenderer;
     ItemInfo itemInfo;
     void Start()
     {
-       LoadSprite();
+
+        if (spriteRenderer == null)
+        {
+            try
+            {
+                spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+            }
+            catch (System.Exception)
+            {
+                spriteRenderer = null;
+            }
+        }
+        if (imageRenderer == null)
+        {
+            try
+            {
+                imageRenderer = gameObject.GetComponent<UnityEngine.UI.Image>();
+            }
+            catch (System.Exception)
+            {
+                imageRenderer = null;
+            }
+        }
+
+        if (spriteRenderer == null && imageRenderer == null)
+        {
+            Debug.Log("SpriteRenderer and ImageRenderer are null");
+        } else if (spriteRenderer != null)
+        {
+            LoadSprite();
+        } else if (imageRenderer != null)
+        {
+            LoadImage();
+        }
+       
+    }
+
+
+    public void LoadImage()
+    {
+        itemInfo = ItemInfo.GetItemInfo(item);
+        Sprite[] loadedSprites = Resources.LoadAll<Sprite>(itemInfo.filePath);
+        if (loadedSprites.Length != 0)
+        {
+            for (int i = 0; i < loadedSprites.Length; i++)
+            {
+                if (loadedSprites[i].name == itemInfo.spriteName)
+                {
+                    imageRenderer.sprite = loadedSprites[i];
+                    break;
+                }
+                else
+                {
+                    Debug.Log(loadedSprites[i].name);
+                }
+            }
+        }
+        imageRenderer.color = itemInfo.color;
     }
 
     public void LoadSprite()
-    {
+    {   
+
         pegavel = gameObject.GetComponent<Pegavel>();
-        spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
         itemInfo = ItemInfo.GetItemInfo(pegavel.itemType);
+
         Sprite[] loadedSprites = Resources.LoadAll<Sprite>(itemInfo.filePath);
         if (loadedSprites.Length != 0)
         {

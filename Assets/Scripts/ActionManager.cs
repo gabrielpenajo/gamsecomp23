@@ -31,6 +31,7 @@ public class ActionManager : MonoBehaviour
     void Update()
     {
         action = Input.GetAxis("Submit");
+        Debug.Log(triggered.Count);
 
         if (action > 0 && pickupTimer >= pickupDelay)
         {
@@ -88,9 +89,14 @@ public class ActionManager : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
+
+        Debug.Log(collision.gameObject.tag);
+
         if (collision.gameObject.tag == "pegavel" && triggered.Contains(collision.gameObject))
         {
+            
             triggered.Remove(collision.gameObject);
+
         }
     }
 

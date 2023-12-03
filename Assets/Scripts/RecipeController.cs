@@ -17,6 +17,7 @@ public class RecipeController : MonoBehaviour
 
     public enum Items
     {
+        None,
         Plate,
         Bottle,
         Mushroom,

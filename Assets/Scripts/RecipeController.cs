@@ -17,6 +17,8 @@ public class RecipeController : MonoBehaviour
 
     public enum Items
     {
+        Plate,
+        Bottle,
         Mushroom,
         MushroomCozido,
         MushroomQueimado,
@@ -32,6 +34,34 @@ public class RecipeController : MonoBehaviour
     RecipeController()
     {
         transitionTable.Add(Doers.Workbench, HandleWorkbenchRecipe);
+        transitionTable.Add(Doers.Stove, HandleStoveRecipe);
+    }
+
+    private List<Items> HandleStoveRecipe(List<Items> list)
+    {
+        if (list.Count == 1)
+        {
+            if (list[0] == Items.Mushroom)
+            {
+                return new List<Items> { Items.MushroomCozido };
+            } else if (list[0] == Items.MushroomCozido)
+            {
+                return new List<Items> { Items.MushroomQueimado };
+            }
+            else
+            {
+                return list;
+            }
+
+        } else if (list.Count == 2)
+        {
+            if (list[0] == Items.Mushroom && list[1] == Items.Potion1 ||
+                list[1] == Items.Mushroom && list[0] == Items.Potion1)
+            {
+                return new List<Items> { Items.Potion2 };
+            }
+        }
+        return null;
     }
 
     // Start is called before the first frame update

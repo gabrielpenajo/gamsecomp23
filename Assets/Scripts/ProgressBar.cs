@@ -62,11 +62,7 @@ public class ProgressBar : MonoBehaviour
         float scaleY = ((backY - 2 * marginY) / localY);
 
         progressRect.transform.localScale = new Vector3(scaleX, scaleY, 1f);
-        Debug.Log((scaleX / 2 - backX / 2));
-        Debug.Log("SX "+ scaleX+ " bY " + backX + " M "+ marginX);
         progressRect.transform.localPosition = new Vector3((scaleX/2 - backX) + marginX*2, 0, 0);
         spriteRenderer.sortingOrder = 2;
-        Debug.Log("Back sprite bounds: " + backSprite.bounds);
-        Debug.Log("Progress sprite bounds: " + spriteRenderer.sprite.bounds);
     }
 }

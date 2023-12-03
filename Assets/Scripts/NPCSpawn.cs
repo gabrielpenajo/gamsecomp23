@@ -72,5 +72,9 @@ public class NPCSpawn : MonoBehaviour
             NPC.transform.position = transform.position;
             pedidos.RemoveAt(0);
         }
+        if (pedidos.Count == 0)
+        {
+            PedidosController.finished = true;
+        }
     }
 }

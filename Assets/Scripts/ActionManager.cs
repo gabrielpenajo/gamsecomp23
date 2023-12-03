@@ -39,6 +39,14 @@ public class ActionManager : MonoBehaviour
             if (hold == null && triggered.Count > 0)
             {
                 pickupTimer = 0f;
+                while (triggered.Count > 0 && VerifyCollision(triggered[0].GetComponent<Collider2D>(), boxCollider2D) == false)
+                {
+                    triggered.RemoveAt(0);
+                    if (triggered.Count == 0)
+                    {
+                        return;
+                    }
+                }
                 hold = triggered[0];
                 triggered.RemoveAt(0);
                 hold.transform.parent = this.transform;
@@ -88,14 +96,20 @@ public class ActionManager : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
+
+        Debug.Log(collision.gameObject.tag);
+
         if (collision.gameObject.tag == "pegavel" && triggered.Contains(collision.gameObject))
         {
+            
             triggered.Remove(collision.gameObject);
+
         }
     }
 
     bool VerifyCollision(Collider2D collider1, Collider2D collider2)
     {
+        Debug.Log(collider1.bounds.Intersects(collider2.bounds));
         return collider1.bounds.Intersects(collider2.bounds);
     }
 }

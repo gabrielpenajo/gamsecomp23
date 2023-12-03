@@ -12,11 +12,14 @@ public class RecipeController : MonoBehaviour
     {
         Stove,
         Workbench,
-        Oven
+        Oven,
+        Cauldron,
+        Sink
     }
 
     public enum Items
     {
+        None,
         Plate,
         Bottle,
         Mushroom,
@@ -24,8 +27,9 @@ public class RecipeController : MonoBehaviour
         MushroomQueimado,
         Potion1,
         Potion2,
-        Potion3,
-        Potion4
+        PotionEstragado,
+        MushroomNaoAzul,
+        MushroomAzul
     }
 
     public enum ItemState
@@ -42,6 +46,8 @@ public class RecipeController : MonoBehaviour
     {
         transitionTable.Add(Doers.Workbench, HandleWorkbenchRecipe);
         transitionTable.Add(Doers.Stove, HandleStoveRecipe);
+        transitionTable.Add(Doers.Cauldron, HandleCauldronRecipe);
+        transitionTable.Add(Doers.Cauldron, HandleSinkRecipe);
     }
 
     private List<Items> HandleStoveRecipe(List<Items> list)
@@ -54,20 +60,48 @@ public class RecipeController : MonoBehaviour
                     return new List<Items> { Items.MushroomCozido };
                 case Items.MushroomCozido:
                     return new List<Items> { Items.MushroomQueimado };
-                case Items.Potion2:
-                    return new List<Items> { Items.Potion3 };
-                case Items.Potion3:
-                    return new List<Items>();
                 default:
                     return list;
             }
 
-        } else if (list.Count == 2)
+        }
+        return null;
+    }
+
+    private List<Items> HandleCauldronRecipe(List<Items> list)
+    {
+        if (list.Count == 1)
         {
-            if (list.Contains(Items.Mushroom) && list.Contains(Items.Potion1))
+            switch (list[0])
+            {
+                case Items.MushroomCozido:
+                    return new List<Items> { Items.Potion1 };
+                default:
+                    return new List<Items> { Items.PotionEstragado };
+            }
+        }
+        else if (list.Count == 2)
+        {
+            if (list.Contains(Items.MushroomAzul) && list.Contains(Items.Potion1))
             {
                 return new List<Items> { Items.Potion2 };
             }
+        }
+        return new List<Items> { Items.PotionEstragado };
+    }
+
+    private List<Items> HandleSinkRecipe(List<Items> list)
+    {
+        if (list.Count == 1)
+        {
+            switch (list[0])
+            {
+                case Items.MushroomNaoAzul:
+                    return new List<Items> { Items.MushroomAzul };
+                default:
+                    return null;
+            }
+
         }
         return null;
     }

@@ -6,10 +6,18 @@ using static RecipeController;
 
 public class PedidosController : MonoBehaviour
 {
-
+    public static Gerente gerente;
     public static PedidosController rController = null;
 
     public static List<Pedido> pedidos = new List<Pedido>();
+
+    public static bool finished = false;
+
+    public static int totalPedidos = 0;
+    public static int pedidosEntregues = 0;
+    public static int pedidosPerdidos = 0;
+
+
     PedidosController()
     {
 
@@ -19,6 +27,8 @@ public class PedidosController : MonoBehaviour
     {
         pedidos.Add(new Pedido(pedido, cliente, tempo));
         pedidos.Sort((x, y) => x.tempoEsperando.CompareTo(y.tempoEsperando));
+        gerente.Atualiza();
+        totalPedidos += 1;
     }
 
     void Start()
@@ -38,30 +48,44 @@ public class PedidosController : MonoBehaviour
             if (pedidos[i].tempoEsperando <= 0)
             {
                 pedidos[i].cliente.Expirou();
+                pedidosPerdidos += 1;
                 pedidos.RemoveAt(i);
             }
+            gerente.Atualiza();
+        }
+        if (pedidos.Count == 0 && finished == true)
+        {
+            AcabouOJogo();
         }
     }
+
+    void AcabouOJogo()
+    {
+
+    }
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         GameObject item = collision.gameObject;
-        Debug.Log("Colidiu");
-        Debug.Log(item.tag);
         if (item.tag == "pegavel")
         {
-            item.tag = "pedido";
             Pegavel pegavel = item.GetComponent<Pegavel>();
 
             for (int i = 0; i < pedidos.Count; i++)
             {
                 if (pedidos[i].pedido == pegavel.itemType)
                 {
+                    item.transform.parent = null;
+                    item.tag = "pedido";
                     pedidos[i].cliente.TaPronto(item);
+                    pedidosEntregues += 1;
                     pedidos.RemoveAt(i);
                     break;
+
                 }
             }
+            gerente.Atualiza();
         }
     }
 

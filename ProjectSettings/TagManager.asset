@@ -6,6 +6,7 @@ TagManager:
   tags:
   - pegavel
   - DOer
+  - pedido
   layers:
   - Default
   - TransparentFX

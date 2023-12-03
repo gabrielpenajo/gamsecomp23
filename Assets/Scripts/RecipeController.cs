@@ -54,6 +54,9 @@ public class RecipeController : MonoBehaviour
             } else if (list[0] == Items.MushroomCozido)
             {
                 return new List<Items> { Items.MushroomQueimado };
+            } else if (list[0] == Items.Potion2)
+            {
+                return new List<Items> { Items.Potion3 };
             }
             else
             {

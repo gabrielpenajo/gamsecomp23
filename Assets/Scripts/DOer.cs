@@ -52,6 +52,18 @@ public class DOer : MonoBehaviour
                 pegavel.gameObject.SetActive(false);
                 List<Items> result = Simulate();
                 current.LoadSprite();
+                if (result != null && result.Count > 0)
+                {
+                    if (result[0] == current.itemType)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        StartDoing();
+                    }
+                    return true;
+                }
 
             }
         }
@@ -60,7 +72,7 @@ public class DOer : MonoBehaviour
 
     List<Items> Simulate(Pegavel pegavel = null)
     {
-
+       
         List<Items> items = new List<Items>();
 
         if (pegavel != null)
@@ -137,7 +149,7 @@ public class DOer : MonoBehaviour
                 current.LoadSprite();
 
                 result = Simulate();
-                if (result.Count != 0)
+                if (result != null && result.Count != 0 && result[0] != current.itemType)
                 {
                     progressBar.setVisibility(true);
                     doing = true;

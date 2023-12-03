@@ -41,19 +41,18 @@ public class RecipeController : MonoBehaviour
     {
         if (list.Count == 1)
         {
-            if (list[0] == Items.Mushroom)
+            switch (list[0])
             {
-                return new List<Items> { Items.MushroomCozido };
-            } else if (list[0] == Items.MushroomCozido)
-            {
-                return new List<Items> { Items.MushroomQueimado };
-            } else if (list[0] == Items.Potion2)
-            {
-                return new List<Items> { Items.Potion3 };
-            }
-            else
-            {
-                return list;
+                case Items.Mushroom:
+                    return new List<Items> { Items.MushroomCozido };
+                case Items.MushroomCozido:
+                    return new List<Items> { Items.MushroomQueimado };
+                case Items.Potion2:
+                    return new List<Items> { Items.Potion3 };
+                case Items.Potion3:
+                    return new List<Items>();
+                default:
+                    return list;
             }
 
         } else if (list.Count == 2)
@@ -89,7 +88,7 @@ public class RecipeController : MonoBehaviour
             var craftedItem = transitionTable[doerType](itemType);
             return craftedItem;
         }
-        return new List<Items>();
+        return itemType;
     }
 
     List<Items> HandleWorkbenchRecipe(List<Items> itemType)

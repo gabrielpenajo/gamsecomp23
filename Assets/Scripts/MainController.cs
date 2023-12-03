@@ -15,7 +15,11 @@ public class MainController : MonoBehaviour
     public GameObject bg;
     
     [SerializeField] private AudioSource walkSoundEffect;
-    
+    [SerializeField] SpriteRenderer sr;
+    [SerializeField] Animator anim;
+    private bool isFacingRight = true;
+    private bool isFacingFront = true;
+
     private bool _walking = false;
 
     // Start is called before the first frame update
@@ -27,9 +31,16 @@ public class MainController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        HandleAnimation();
     }
     
+    void HandleAnimation()
+    {
+        sr.flipX = isFacingRight;
+        anim.SetBool("isWalking", _walking);
+        anim.SetBool("isFacingFront", isFacingFront);
+    }
+
     void FixedUpdate() {
         HandleMovement();
         if (_walking && !walkSoundEffect.isPlaying)
@@ -44,6 +55,23 @@ public class MainController : MonoBehaviour
     {
         float yInput = Input.GetAxisRaw("Vertical");
         float xInput = Input.GetAxisRaw("Horizontal");
+
+        if (xInput < 0)
+        {
+            isFacingRight = false;
+        }
+        else if (xInput > 0)
+        {
+            isFacingRight = true;
+        }
+        if (yInput < 0)
+        {
+            isFacingFront = true;
+        }
+        else if (yInput > 0)
+        {
+            isFacingFront = false;
+        }
         Vector3 moveDirection = new Vector3(xInput, yInput, 0).normalized;
         if (moveDirection != Vector3.zero)
         {

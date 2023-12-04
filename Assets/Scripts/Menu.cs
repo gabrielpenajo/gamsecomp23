@@ -19,4 +19,10 @@ public class Menu : MonoBehaviour
         clickSoundEffect.Play();
         Application.Quit();
     }
+    
+    public void OnNextButton()
+    {
+        clickSoundEffect.Play();
+        //TODO
+    }
 }

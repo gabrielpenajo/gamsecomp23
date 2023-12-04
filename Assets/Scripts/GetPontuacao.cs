@@ -1,0 +1,15 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+public class GetPontuacao : MonoBehaviour
+{
+    [SerializeField] Text pontuacaoText;
+    
+    // Start is called before the first frame update
+    void Start()
+    {
+        string pontuacao = StaticData.pontuacao.ToString();
+        pontuacaoText.text = pontuacao;
+    }
+}

@@ -35,42 +35,53 @@ public class NPCSpawn : MonoBehaviour
     {
         sprites = Resources.LoadAll<Sprite>("Sprites/Characters/NPC/NPC").ToList<Sprite>();
         Case = PlayerPrefs.GetInt("Level", 0);
-        if (Case == 0)
-        {
-            pedidos = new List<SpawnPedido>
-            {
-                new SpawnPedido(0, Items.Mushroom, 30),
-                new SpawnPedido(2, Items.MushroomNaoAzul, 30),
-                new SpawnPedido(4, Items.MushroomAzul, 50),
-                new SpawnPedido(15, Items.Potion1, 50),
-                new SpawnPedido(15, Items.Potion2, 60),
-            };
-        } else if  (Case == 1)
-        {
-            pedidos = new List<SpawnPedido>
+        switch (Case) { 
+            case 0:
+                pedidos = new List<SpawnPedido>
                 {
-                    new SpawnPedido(0, Items.Potion1, 20),
-                    new SpawnPedido(0, Items.MushroomAzul, 15),
-                    new SpawnPedido(10, Items.Potion1, 20),
-                    new SpawnPedido(20, Items.Potion2, 30),
-                    new SpawnPedido(30, Items.Potion2, 30),
-                    new SpawnPedido(35, Items.Potion1, 20),
-                    new SpawnPedido(35, Items.MushroomAzul, 15)
+                    new SpawnPedido(0, Items.Mushroom, 30),
+                    new SpawnPedido(2, Items.MushroomNaoAzul, 30),
+                    new SpawnPedido(4, Items.MushroomAzul, 50)
                 };
-        } else
-        {
-            pedidos = new List<SpawnPedido>
-                {
-                    new SpawnPedido(0, Items.MushroomAzul, 15),
-                    new SpawnPedido(0, Items.Potion1, 20),
-                    new SpawnPedido(10, Items.MushroomAzul, 15),
-                    new SpawnPedido(20, Items.Potion1, 20),
-                    new SpawnPedido(20, Items.Potion2, 30),
-                    new SpawnPedido(30, Items.Potion1, 20),
-                    new SpawnPedido(40, Items.MushroomAzul, 15),
-                };
-        }
-       
+                break;
+            case 1:
+        
+                pedidos = new List<SpawnPedido>
+                    {
+                        new SpawnPedido(0, Items.Mushroom, 30),
+                        new SpawnPedido(4, Items.MushroomAzul, 50),
+                        new SpawnPedido(15, Items.Potion1, 50),
+                        new SpawnPedido(15, Items.Potion2, 60),
+                    };
+                break;
+            case 2:
+
+                pedidos = new List<SpawnPedido>
+                    {
+                        new SpawnPedido(0, Items.Potion1, 20),
+                        new SpawnPedido(0, Items.MushroomAzul, 15),
+                        new SpawnPedido(10, Items.Potion1, 20),
+                        new SpawnPedido(20, Items.Potion2, 30),
+                        new SpawnPedido(30, Items.Potion2, 30),
+                        new SpawnPedido(35, Items.Potion1, 20),
+                        new SpawnPedido(35, Items.MushroomAzul, 15)
+                    };
+                break;
+
+            default:
+
+                pedidos = new List<SpawnPedido>
+                    {
+                        new SpawnPedido(0, Items.MushroomAzul, 15),
+                        new SpawnPedido(0, Items.Potion1, 20),
+                        new SpawnPedido(10, Items.MushroomAzul, 15),
+                        new SpawnPedido(20, Items.Potion1, 20),
+                        new SpawnPedido(20, Items.Potion2, 30),
+                        new SpawnPedido(30, Items.Potion1, 20),
+                        new SpawnPedido(40, Items.MushroomAzul, 15),
+                    };
+                break;
+       }
 
         pedidos.Sort((a, b) => a.spawnTime.CompareTo(b.spawnTime));
     }

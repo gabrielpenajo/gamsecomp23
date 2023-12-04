@@ -65,6 +65,7 @@ public class PedidosController : MonoBehaviour
     {
         Debug.Log("Acabou o jogo");
         PlayerPrefs.SetFloat("Nota", (5f*pedidosEntregues/totalPedidos));
+        StaticData.pontuacao = (5f * pedidosEntregues / totalPedidos);
         SceneManager.LoadScene("Findi");
     }
 

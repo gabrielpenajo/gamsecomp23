@@ -41,9 +41,9 @@ public class NPCSpawn : MonoBehaviour
             {
                 new SpawnPedido(0, Items.Mushroom, 30),
                 new SpawnPedido(2, Items.MushroomNaoAzul, 30),
-                new SpawnPedido(4, Items.MushroomAzul, 50),
-                new SpawnPedido(15, Items.Potion1, 50),
-                new SpawnPedido(15, Items.Potion2, 60),
+                //new SpawnPedido(4, Items.MushroomAzul, 50),
+                //new SpawnPedido(15, Items.Potion1, 50),
+                //new SpawnPedido(15, Items.Potion2, 60),
             };
         } else if  (Case == 1)
         {

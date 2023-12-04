@@ -9,7 +9,7 @@ public class GetPontuacao : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        string pontuacao = StaticData.pontuacao.ToString();
+        string pontuacao = PlayerPrefs.GetFloat("Nota").ToString("#.#");
         pontuacaoText.text = pontuacao;
     }
 }

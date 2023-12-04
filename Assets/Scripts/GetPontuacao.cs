@@ -10,6 +10,10 @@ public class GetPontuacao : MonoBehaviour
     void Start()
     {
         string pontuacao = PlayerPrefs.GetFloat("Nota").ToString("#.#");
+        if (pontuacao == "")
+        {
+            pontuacao = "0";
+        }
         pontuacaoText.text = pontuacao;
     }
 }

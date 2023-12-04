@@ -15,6 +15,20 @@ public class NPCSpawn : MonoBehaviour
 
     float time = 0;
 
+    [SerializeField] float potion2Timer = 35;
+    [SerializeField] float mushroomCruTimer = 10;
+    [SerializeField] float potion1Timer = 25;
+    [SerializeField] float mushroomCozidoTimer = 17.5f;
+    [SerializeField] float mushroomAzulTimer = 19;
+    [SerializeField] float mushroomNaoAzulTimer = 11;
+
+    [SerializeField] float fase1Mod = 2;
+    [SerializeField] float fase2Mod = 1.75f;
+    [SerializeField] float fase3Mod = 1.25f;
+    [SerializeField] float fase4Mod = 1f;
+
+
+
     PedidosController pc;
 
     private List<SpawnPedido> pedidos;
@@ -42,32 +56,32 @@ public class NPCSpawn : MonoBehaviour
             case 0:
                 pedidos = new List<SpawnPedido>
                 {
-                    new SpawnPedido(0, Items.Mushroom, 30),
-                    new SpawnPedido(2, Items.MushroomNaoAzul, 30),
-                    new SpawnPedido(4, Items.MushroomAzul, 50)
+                    new SpawnPedido(0, Items.Mushroom, mushroomCruTimer * fase1Mod),
+                    new SpawnPedido(2, Items.MushroomNaoAzul, mushroomNaoAzulTimer * fase1Mod),
+                    new SpawnPedido(4, Items.MushroomAzul, mushroomAzulTimer * fase1Mod)
                 };
                 break;
             case 1:
         
                 pedidos = new List<SpawnPedido>
                     {
-                        new SpawnPedido(0, Items.Mushroom, 30),
-                        new SpawnPedido(4, Items.MushroomAzul, 50),
-                        new SpawnPedido(15, Items.Potion1, 50),
-                        new SpawnPedido(15, Items.Potion2, 60),
+                        new SpawnPedido(0, Items.Mushroom, mushroomCruTimer * fase2Mod),
+                        new SpawnPedido(4, Items.MushroomAzul, mushroomAzulTimer * fase2Mod),
+                        new SpawnPedido(15, Items.Potion1, potion1Timer * fase2Mod),
+                        new SpawnPedido(15, Items.Potion2, potion2Timer * fase2Mod),
                     };
                 break;
             case 2:
 
                 pedidos = new List<SpawnPedido>
                     {
-                        new SpawnPedido(0, Items.Potion1, 20),
-                        new SpawnPedido(0, Items.MushroomAzul, 15),
-                        new SpawnPedido(10, Items.Potion1, 20),
-                        new SpawnPedido(20, Items.Potion2, 30),
-                        new SpawnPedido(30, Items.Potion2, 30),
-                        new SpawnPedido(35, Items.Potion1, 20),
-                        new SpawnPedido(35, Items.MushroomAzul, 15)
+                        new SpawnPedido(0, Items.MushroomAzul, mushroomAzulTimer * fase3Mod),
+                        new SpawnPedido(2.5f, Items.Potion1, potion1Timer * fase3Mod),
+                        new SpawnPedido(10, Items.Potion1, potion1Timer * fase3Mod),
+                        new SpawnPedido(20, Items.Potion2, potion2Timer * fase3Mod),
+                        new SpawnPedido(30, Items.Potion2, potion2Timer * fase3Mod),
+                        new SpawnPedido(35, Items.Potion1, potion1Timer * fase3Mod),
+                        new SpawnPedido(35, Items.MushroomAzul, mushroomAzulTimer * fase3Mod)
                     };
                 break;
 
@@ -75,13 +89,13 @@ public class NPCSpawn : MonoBehaviour
 
                 pedidos = new List<SpawnPedido>
                     {
-                        new SpawnPedido(0, Items.MushroomAzul, 15),
-                        new SpawnPedido(0, Items.Potion1, 20),
-                        new SpawnPedido(10, Items.MushroomAzul, 15),
-                        new SpawnPedido(20, Items.Potion1, 20),
-                        new SpawnPedido(20, Items.Potion2, 30),
-                        new SpawnPedido(30, Items.Potion1, 20),
-                        new SpawnPedido(40, Items.MushroomAzul, 15),
+                        new SpawnPedido(0, Items.MushroomAzul, mushroomAzulTimer * fase4Mod),
+                        new SpawnPedido(0, Items.Potion1, potion1Timer * fase4Mod),
+                        new SpawnPedido(10, Items.MushroomAzul, mushroomAzulTimer * fase4Mod),
+                        new SpawnPedido(20, Items.Potion1, potion1Timer * fase4Mod),
+                        new SpawnPedido(25, Items.Potion2, potion2Timer * fase4Mod),
+                        new SpawnPedido(30, Items.Potion1, potion1Timer * fase4Mod),
+                        new SpawnPedido(40, Items.MushroomAzul, mushroomAzulTimer * fase4Mod),
                     };
                 break;
        }

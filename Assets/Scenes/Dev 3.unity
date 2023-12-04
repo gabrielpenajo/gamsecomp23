@@ -1500,7 +1500,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalScale.y
@@ -1642,7 +1642,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1761,7 +1761,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 7
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7483,7 +7483,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 7
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7615,6 +7615,16 @@ MonoBehaviour:
   NPCPrefab: {fileID: 5386352214756714714, guid: 13305149a959d9d46b376b27f8ac72bc, type: 3}
   center: {fileID: 1593108677}
   Case: 0
+  potion2Timer: 35
+  mushroomCruTimer: 10
+  potion1Timer: 25
+  mushroomCozidoTimer: 17.5
+  mushroomAzulTimer: 19
+  mushroomNaoAzulTimer: 11
+  fase1Mod: 2
+  fase2Mod: 1.75
+  fase3Mod: 1.25
+  fase4Mod: 1
 --- !u!1 &1491632372
 GameObject:
   m_ObjectHideFlags: 0
@@ -10158,7 +10168,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 6
+      value: 5.5
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10339,7 +10349,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalScale.y
@@ -11805,7 +11815,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 6
+      value: 5.5
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalPosition.x

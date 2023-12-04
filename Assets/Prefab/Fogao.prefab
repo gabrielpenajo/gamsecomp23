@@ -148,7 +148,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spawn: {fileID: 7348482144567150049}
   doerType: 0
-  timeToExecute: 10
+  timeToExecute: 3.5
   progressBarObj: {fileID: 2361905423492713017}
 --- !u!50 &7711389154225364079
 Rigidbody2D:

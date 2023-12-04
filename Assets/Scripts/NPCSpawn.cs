@@ -54,6 +54,7 @@ public class NPCSpawn : MonoBehaviour
         pc = GameObject.FindWithTag("pedidoController").GetComponent<PedidosController>();
         switch (Case) { 
             case 0:
+                Debug.Log(0);
                 pedidos = new List<SpawnPedido>
                 {
                     new SpawnPedido(0, Items.Mushroom, mushroomCruTimer * fase1Mod),
@@ -62,7 +63,7 @@ public class NPCSpawn : MonoBehaviour
                 };
                 break;
             case 1:
-        
+                Debug.Log(1);
                 pedidos = new List<SpawnPedido>
                     {
                         new SpawnPedido(0, Items.Mushroom, mushroomCruTimer * fase2Mod),
@@ -72,30 +73,30 @@ public class NPCSpawn : MonoBehaviour
                     };
                 break;
             case 2:
-
+                Debug.Log(2);
                 pedidos = new List<SpawnPedido>
                     {
                         new SpawnPedido(0, Items.MushroomAzul, mushroomAzulTimer * fase3Mod),
                         new SpawnPedido(2.5f, Items.Potion1, potion1Timer * fase3Mod),
-                        new SpawnPedido(10, Items.Potion1, potion1Timer * fase3Mod),
-                        new SpawnPedido(20, Items.Potion2, potion2Timer * fase3Mod),
-                        new SpawnPedido(30, Items.Potion2, potion2Timer * fase3Mod),
-                        new SpawnPedido(35, Items.Potion1, potion1Timer * fase3Mod),
-                        new SpawnPedido(35, Items.MushroomAzul, mushroomAzulTimer * fase3Mod)
+                        new SpawnPedido(12, Items.Potion1, potion1Timer * fase3Mod),
+                        new SpawnPedido(21, Items.Potion2, potion2Timer * fase3Mod),
+                        new SpawnPedido(32, Items.Potion2, potion2Timer * fase3Mod),
+                        new SpawnPedido(37.5f, Items.Potion1, potion1Timer * fase3Mod),
+                        new SpawnPedido(39, Items.MushroomAzul, mushroomAzulTimer * fase3Mod)
                     };
                 break;
 
             default:
-
+                Debug.Log(3);
                 pedidos = new List<SpawnPedido>
                     {
                         new SpawnPedido(0, Items.MushroomAzul, mushroomAzulTimer * fase4Mod),
-                        new SpawnPedido(0, Items.Potion1, potion1Timer * fase4Mod),
-                        new SpawnPedido(10, Items.MushroomAzul, mushroomAzulTimer * fase4Mod),
-                        new SpawnPedido(20, Items.Potion1, potion1Timer * fase4Mod),
-                        new SpawnPedido(25, Items.Potion2, potion2Timer * fase4Mod),
-                        new SpawnPedido(30, Items.Potion1, potion1Timer * fase4Mod),
-                        new SpawnPedido(40, Items.MushroomAzul, mushroomAzulTimer * fase4Mod),
+                        new SpawnPedido(3, Items.Potion1, potion1Timer * fase4Mod),
+                        new SpawnPedido(11, Items.MushroomAzul, mushroomAzulTimer * fase4Mod),
+                        new SpawnPedido(22, Items.Potion1, potion1Timer * fase4Mod),
+                        new SpawnPedido(27, Items.Potion2, potion2Timer * fase4Mod),
+                        new SpawnPedido(33, Items.Potion1, potion1Timer * fase4Mod),
+                        new SpawnPedido(43.5f, Items.MushroomAzul, mushroomAzulTimer * fase4Mod),
                     };
                 break;
        }

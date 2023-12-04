@@ -17,7 +17,7 @@ public class NPCSpawn : MonoBehaviour
 
     [SerializeField] float potion2Timer = 35;
     [SerializeField] float mushroomCruTimer = 10;
-    [SerializeField] float potion1Timer = 25;
+    [SerializeField] float potion1Timer = 28;
     [SerializeField] float mushroomCozidoTimer = 17.5f;
     [SerializeField] float mushroomAzulTimer = 19;
     [SerializeField] float mushroomNaoAzulTimer = 11;

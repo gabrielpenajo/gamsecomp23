@@ -105,7 +105,7 @@ MonoBehaviour:
   center: {fileID: 0}
   spawn: {fileID: 0}
   fantasma: {fileID: 5533155415522387626, guid: a2f5adb5a9d15c246804b05f02ed346b, type: 3}
-  pegandoRange: 2
+  pegandoRange: 3
   pedidoObj: {fileID: 0}
   pedido: 2
 --- !u!61 &2946420045422691679

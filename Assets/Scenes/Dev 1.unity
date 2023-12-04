@@ -2548,7 +2548,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -1.0765038, y: -0.27639973}
+  m_Offset: {x: -0.7755873, y: -0.6496384}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2559,7 +2559,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 10.0193615, y: 1.785557}
+  m_Size: {x: 7.408133, y: 1.0390797}
   m_EdgeRadius: 0
 --- !u!4 &790525030
 Transform:
@@ -8109,7 +8109,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NPCPrefab: {fileID: 5386352214756714714, guid: 13305149a959d9d46b376b27f8ac72bc, type: 3}
   center: {fileID: 1593108677}
-  Case: 1
+  Case: 0
 --- !u!1 &1491632372
 GameObject:
   m_ObjectHideFlags: 0

@@ -24,7 +24,7 @@ public class Menu : MonoBehaviour
     {
         clickSoundEffect.Play();
         int level = PlayerPrefs.GetInt("Level");
-        PlayerPrefs.SetInt("Level", level);
+        PlayerPrefs.SetInt("Level", level + 1);
 
         // TODO: Mudar para 4 quando tiver mais fases
         if (level < 4) 

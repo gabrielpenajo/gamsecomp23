@@ -15,6 +15,8 @@ public class NPCSpawn : MonoBehaviour
 
     float time = 0;
 
+    PedidosController pc;
+
     private List<SpawnPedido> pedidos;
 
     public class SpawnPedido
@@ -35,6 +37,7 @@ public class NPCSpawn : MonoBehaviour
     {
         sprites = Resources.LoadAll<Sprite>("Sprites/Characters/NPC/NPC").ToList<Sprite>();
         Case = PlayerPrefs.GetInt("Level", 0);
+        pc = GameObject.FindWithTag("pedidoController").GetComponent<PedidosController>();
         switch (Case) { 
             case 0:
                 pedidos = new List<SpawnPedido>
@@ -106,7 +109,7 @@ public class NPCSpawn : MonoBehaviour
         }
         if (pedidos.Count == 0)
         {
-            PedidosController.finished = true;
+            pc.finished = true;
         }
     }
 }

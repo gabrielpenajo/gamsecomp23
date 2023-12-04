@@ -1500,7 +1500,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalScale.y
@@ -1642,7 +1642,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1761,7 +1761,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 3
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2700,7 +2700,7 @@ GameObject:
   - component: {fileID: 790525028}
   m_Layer: 0
   m_Name: BalcaoController
-  m_TagString: Untagged
+  m_TagString: pedidoController
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2717,6 +2717,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 633bf72df3eff5e46b85f2ed2b736571, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finished: 0
+  totalPedidos: 0
+  pedidosEntregues: 0
+  pedidosPerdidos: 0
 --- !u!61 &790525029
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7479,7 +7483,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 3
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10154,7 +10158,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 2
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10335,7 +10339,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalScale.y
@@ -11801,7 +11805,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4500249768664215494, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: timeToExecute
-      value: 2
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8447585208631971266, guid: 58a4a9f2eb17dbd4c928664a1b03fcdd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12590,10 +12594,10 @@ SceneRoots:
   - {fileID: 1643611964}
   - {fileID: 284702660}
   - {fileID: 191739481}
+  - {fileID: 1926800722}
   - {fileID: 756521467}
   - {fileID: 1629874290}
   - {fileID: 221613349}
-  - {fileID: 1926800722}
   - {fileID: 2086849254}
   - {fileID: 1650361200}
   - {fileID: 371957548}

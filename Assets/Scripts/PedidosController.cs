@@ -13,11 +13,11 @@ public class PedidosController : MonoBehaviour
 
     public static List<Pedido> pedidos = new List<Pedido>();
 
-    public static bool finished = false;
+    public bool finished = false;
 
-    public static int totalPedidos = 0;
-    public static int pedidosEntregues = 0;
-    public static int pedidosPerdidos = 0;
+    public int totalPedidos = 0;
+    public int pedidosEntregues = 0;
+    public int pedidosPerdidos = 0;
 
 
     PedidosController()
@@ -57,6 +57,7 @@ public class PedidosController : MonoBehaviour
         }
         if (pedidos.Count == 0 && finished == true)
         {
+            Debug.Log("haushduahsduhasudh");
             AcabouOJogo();
         }
     }
@@ -66,6 +67,10 @@ public class PedidosController : MonoBehaviour
         Debug.Log("Acabou o jogo");
         PlayerPrefs.SetFloat("Nota", (5f*pedidosEntregues/totalPedidos));
         StaticData.pontuacao = (5f * pedidosEntregues / totalPedidos);
+        pedidosEntregues = 0;
+        totalPedidos = 0;
+        pedidosPerdidos = 0;
+        finished = false;
         SceneManager.LoadScene("Findi");
     }
 

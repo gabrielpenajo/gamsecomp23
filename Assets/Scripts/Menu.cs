@@ -28,7 +28,7 @@ public class Menu : MonoBehaviour
 
         // TODO: Mudar para 4 quando tiver mais fases
         if (level < 4) 
-            SceneManager.LoadScene("Dev 1");
+            SceneManager.LoadScene("Dev 3");
         else
             SceneManager.LoadScene("Obrigado");
     }
@@ -36,6 +36,6 @@ public class Menu : MonoBehaviour
     public void OnRedoButton()
     {
         clickSoundEffect.Play();
-        SceneManager.LoadScene("Dev 1");
+        SceneManager.LoadScene("Dev 3");
     }
 }

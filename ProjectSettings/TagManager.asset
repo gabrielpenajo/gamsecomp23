@@ -7,6 +7,7 @@ TagManager:
   - pegavel
   - DOer
   - pedido
+  - pedidoController
   layers:
   - Default
   - TransparentFX

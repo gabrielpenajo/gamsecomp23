@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using static Cinemachine.DocumentationSortingAttribute;
 
 public class Menu : MonoBehaviour
 {
@@ -12,6 +13,27 @@ public class Menu : MonoBehaviour
     {
         clickSoundEffect.Play();
         SceneManager.LoadScene("Dev 3");
+    }
+
+    public void OnNewPlayButton()
+    {
+        clickSoundEffect.Play();
+        PlayerPrefs.SetInt("Level", 0);
+        SceneManager.LoadScene("Dev 3");
+    }
+
+    public void OnMenuButton()
+    {
+        clickSoundEffect.Play();
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    public void OnMenuButtonNext()
+    {
+        clickSoundEffect.Play();
+        int level = PlayerPrefs.GetInt("Level");
+        PlayerPrefs.SetInt("Level", level + 1);
+        SceneManager.LoadScene("MainMenu");
     }
 
     public void OnQuitButton()

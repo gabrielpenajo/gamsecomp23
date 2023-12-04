@@ -11,7 +11,7 @@ public class Menu : MonoBehaviour
     public void OnPlayButton()
     {
         clickSoundEffect.Play();
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene("Dev 3");
     }
 
     public void OnQuitButton()

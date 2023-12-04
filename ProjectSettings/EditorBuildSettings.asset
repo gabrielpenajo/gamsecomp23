@@ -17,4 +17,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Findi.unity
     guid: ddc08ad1d8bdc114585c14f0e5b9f19f
+  - enabled: 1
+    path: Assets/Scenes/Obrigado.unity
+    guid: 914b88d013061a141aec8994fa1ad2ed
   m_configObjects: {}

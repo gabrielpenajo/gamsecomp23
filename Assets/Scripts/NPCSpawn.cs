@@ -34,6 +34,7 @@ public class NPCSpawn : MonoBehaviour
     void Start()
     {
         sprites = Resources.LoadAll<Sprite>("Sprites/Characters/NPC/NPC").ToList<Sprite>();
+        Case = PlayerPrefs.GetInt("Level", 0);
         if (Case == 0)
         {
             pedidos = new List<SpawnPedido>

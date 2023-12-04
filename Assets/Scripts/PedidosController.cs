@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.SearchService;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using static RecipeController;
 
 public class PedidosController : MonoBehaviour
@@ -61,7 +63,9 @@ public class PedidosController : MonoBehaviour
 
     void AcabouOJogo()
     {
-
+        Debug.Log("Acabou o jogo");
+        PlayerPrefs.SetFloat("Nota", (5f*pedidosEntregues/totalPedidos));
+        SceneManager.LoadScene("Findi");
     }
 
 

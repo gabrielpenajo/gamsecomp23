@@ -133,6 +133,6 @@ public class RecipeController : MonoBehaviour
 
     List<Items> HandleWorkbenchRecipe(List<Items> itemType)
     {
-        return itemType;
+        return new List<Items> { };
     }
 }

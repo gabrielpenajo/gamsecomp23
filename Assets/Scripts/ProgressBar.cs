@@ -13,18 +13,31 @@ public class ProgressBar : MonoBehaviour
 
     private void Start()
     {
-        progressBar = gameObject;
-        progressRect = new GameObject("ProgressBarFill");
-        progressRect.transform.SetParent(progressBar.transform);
-        progressRect.transform.localScale = Vector3.one;
-
-        spriteRenderer = progressRect.AddComponent<SpriteRenderer>();
+        Setup();
+        
         AtualizarBarraDeProgresso();
+    }
+
+    void Setup()
+    {
+        progressBar = gameObject;
+        if (progressRect == null)
+        {
+            progressRect = new GameObject("ProgressBarFill");
+            progressRect.transform.SetParent(progressBar.transform);
+            progressRect.transform.localScale = Vector3.one;
+        }
+
+        if (spriteRenderer == null)
+            spriteRenderer = progressRect.AddComponent<SpriteRenderer>();
     }
 
     public void setVisibility(bool visible)
     {
+        Setup();
+
         progressBar.GetComponent<SpriteRenderer>().enabled = visible;
+        
         spriteRenderer.enabled = visible;
     }
 

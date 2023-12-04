@@ -106,8 +106,8 @@ public class DOer : MonoBehaviour
         timeElapsed = 0;
         progress = 0;
         progressBar.setVisibility(true);
-
     }
+
     void MovePegavelToDoer()
     {
         current.transform.parent = spawn.transform;

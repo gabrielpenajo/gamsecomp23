@@ -23,6 +23,19 @@ public class Menu : MonoBehaviour
     public void OnNextButton()
     {
         clickSoundEffect.Play();
-        //TODO
+        int level = PlayerPrefs.GetInt("Level");
+        PlayerPrefs.SetInt("Level", level);
+
+        // TODO: Mudar para 4 quando tiver mais fases
+        if (level < 4) 
+            SceneManager.LoadScene("Dev 1");
+        else
+            SceneManager.LoadScene("Obrigado");
+    }
+
+    public void OnRedoButton()
+    {
+        clickSoundEffect.Play();
+        SceneManager.LoadScene("Dev 1");
     }
 }

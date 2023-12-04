@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/Findi.unity
+    guid: ddc08ad1d8bdc114585c14f0e5b9f19f
   m_configObjects: {}

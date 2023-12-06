@@ -12,7 +12,7 @@ public class Fantasma : MonoBehaviour
     GameObject alvo;
     [SerializeField] float speed = 1f;
     [SerializeField] float tempoDescanso = 3f;
-
+    GameObject item;
     void Start()
     {
         Decide();
@@ -25,13 +25,12 @@ public class Fantasma : MonoBehaviour
         {
             random = Random.Range(0, 4);
             List<GameObject> lista;
-            if (random < 1)
+            if (item != null)
             {
-                lista = GameObject.FindGameObjectsWithTag("DOer").ToList();
+                Pegavel pItem = item.GetComponent<Pegavel>();
+                lista = GameObject.FindGameObjectsWithTag("DOer").ToList().
+                    Where(x => x.GetComponent<DOer>().CanDo(pItem)).ToList();
 
-            } else if (random < 2)
-            {
-                lista = GameObject.FindGameObjectsWithTag("Player").ToList();
             } else
             {
                 lista = GameObject.FindGameObjectsWithTag("pegavel").ToList();
@@ -80,6 +79,21 @@ public class Fantasma : MonoBehaviour
             direction = (alvo.transform.position - transform.position);
             if (System.Math.Abs(direction.magnitude) < 0.2f)
             {
+                if (item != null)
+                {
+                    item.transform.parent = null;
+                    item.GetComponent<Pegavel>().UnDo();
+                    item.GetComponent<Pegavel>().Search();
+                    item = null;
+                } else
+                {
+                    alvo.transform.parent = gameObject.transform;
+                    alvo.transform.localPosition = Vector3.zero;
+                    item = alvo;
+                    item.GetComponent<Pegavel>().UnDo();
+                    alvo = null;
+
+                }
                 Decide();
                 return;
             }

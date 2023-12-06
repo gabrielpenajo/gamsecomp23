@@ -46,7 +46,7 @@ public class Cliente : MonoBehaviour
           
             case State.IndoAli:
                 rb.mass = 1f;
-                transform.position = Vector3.MoveTowards(transform.position, center.transform.position, speed * Time.deltaTime);
+                transform.position = Vector2.MoveTowards(transform.position, center.transform.position, speed * Time.deltaTime);
                 if ((transform.position - center.transform.position).magnitude < 0.1f)
                 {
                     Pedir();
@@ -58,7 +58,7 @@ public class Cliente : MonoBehaviour
 
                 break;
             case State.Pegando:
-                transform.position = Vector3.MoveTowards(transform.position, pedidoObj.transform.position, speed * Time.deltaTime);
+                transform.position = Vector2.MoveTowards(transform.position, pedidoObj.transform.position, speed * Time.deltaTime);
                 if ((transform.position - pedidoObj.transform.position).magnitude < pegandoRange)
                 {
                     Pegar();
@@ -66,14 +66,14 @@ public class Cliente : MonoBehaviour
                 }
                 break;
             case State.Centralizando:
-                transform.position = Vector3.MoveTowards(transform.position, center.transform.position, speed * Time.deltaTime);
+                transform.position = Vector2.MoveTowards(transform.position, center.transform.position, speed * Time.deltaTime);
                 if ((transform.position - center.transform.position).magnitude < 0.1f)
                 {
                     state = State.IndoEmbora;
                 }
                 break;
             case State.IndoEmbora:
-                transform.position = Vector3.MoveTowards(transform.position, spawn.transform.position, speed * Time.deltaTime);
+                transform.position = Vector2.MoveTowards(transform.position, spawn.transform.position, speed * Time.deltaTime);
                 if ((transform.position - spawn.transform.position).magnitude < 0.1f)
                 {
                     gameObject.SetActive(false);

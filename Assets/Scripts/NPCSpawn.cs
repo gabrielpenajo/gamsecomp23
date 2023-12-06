@@ -50,6 +50,7 @@ public class NPCSpawn : MonoBehaviour
     void Start()
     {
         sprites = Resources.LoadAll<Sprite>("Sprites/Characters/NPC/NPC").ToList<Sprite>();
+
         Case = PlayerPrefs.GetInt("Level", 0);
         pc = GameObject.FindWithTag("pedidoController").GetComponent<PedidosController>();
         switch (Case) { 
@@ -119,7 +120,7 @@ public class NPCSpawn : MonoBehaviour
             cliente.center = center;
             cliente.spawn = gameObject;
             cliente.timeToWait = pedidos[0].timeToWait;
-            NPC.transform.position = 1 * transform.position;
+            NPC.transform.position = new Vector3(transform.position.x, transform.position.y, 0);
             pedidos.RemoveAt(0);
         }
         if (pedidos.Count == 0)

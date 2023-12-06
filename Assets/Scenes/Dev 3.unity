@@ -2157,6 +2157,7 @@ GameObject:
   - component: {fileID: 686612143}
   - component: {fileID: 686612145}
   - component: {fileID: 686612146}
+  - component: {fileID: 686612147}
   m_Layer: 0
   m_Name: MC
   m_TagString: Untagged
@@ -2604,6 +2605,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76a74bf3ad139194dba9e6cbc30d91b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &686612147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686612135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9bfa500aea2902419d41b4e1135aa5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &756521467
@@ -7586,7 +7599,7 @@ Transform:
   m_GameObject: {fileID: 1463258373}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.94, y: -6.2, z: -0.021482922}
+  m_LocalPosition: {x: 3.94, y: -6.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9994,7 +10007,7 @@ Transform:
   m_GameObject: {fileID: 1593108677}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.95, y: -4.07, z: -0.021482922}
+  m_LocalPosition: {x: 3.95, y: -4.07, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11910,6 +11923,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1224277707562647406, guid: 7f3caa8624826774595f663f8b029949, type: 3}
+      propertyPath: tipo
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2383996241583340968, guid: 7f3caa8624826774595f663f8b029949, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.52

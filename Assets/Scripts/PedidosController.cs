@@ -54,7 +54,7 @@ public class PedidosController : MonoBehaviour
             }
             gerente.Atualiza();
         }
-        if (pedidos.Count == 0 && finished == true)
+        if (totalPedidos <= pedidosEntregues + pedidosPerdidos && totalPedidos!=0 && finished)
         {
             Debug.Log("haushduahsduhasudh");
             AcabouOJogo();

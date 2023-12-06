@@ -50,7 +50,7 @@ public class ActionManager : MonoBehaviour
                 hold = triggered[0];
                 triggered.RemoveAt(0);
                 hold.transform.parent = this.transform;
-                hold.transform.position = this.transform.position;
+                hold.transform.position = new Vector2(transform.position.x, transform.position.y);
                 hold.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
                 hold.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
                 hold.GetComponent<Rigidbody2D>().angularVelocity = 0;

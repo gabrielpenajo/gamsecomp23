@@ -58,6 +58,7 @@ public class Pegavel : MonoBehaviour
             { DOer doer = Doers[i].GetComponent<DOer>();
                 if (doer.Do(this))
                 {
+                    UnDo();
                     currentDOer = doer;
                     break;
                 }

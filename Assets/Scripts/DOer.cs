@@ -21,6 +21,11 @@ public class DOer : MonoBehaviour
     
     public bool Do(Pegavel pegavel)
     {
+        if (pegavel.gameObject.activeSelf == false)
+        {
+            return false;
+        }
+
         if (current == null)
         {
             if (CanDo(pegavel))
@@ -48,10 +53,21 @@ public class DOer : MonoBehaviour
             if (CanDo(pegavel))
             {
                 ResetDoing();
-                current.itemType = Simulate(pegavel)[0];
+                List<Items> result = Simulate(pegavel);
                 pegavel.gameObject.SetActive(false);
-                List<Items> result = Simulate();
+
+                if (result.Count == 0)
+                {
+                    // Caso da lixeira
+                    current.gameObject.SetActive(false);
+                    current = null;
+                    return true;
+                }
+                current.itemType = result[0];
                 current.LoadSprite();
+
+
+                result = Simulate();
                 if (result != null)
                 {
                     if (result.Count > 0 && result[0] == current.itemType)
@@ -90,7 +106,7 @@ public class DOer : MonoBehaviour
         return RecipeController.rController.CraftFromDoer(doerType, items);
     }
 
-    bool CanDo(Pegavel pegavel)
+    public bool CanDo(Pegavel pegavel)
     {
         List<Items> result = Simulate(pegavel);
 
@@ -112,7 +128,6 @@ public class DOer : MonoBehaviour
     {
         current.transform.parent = spawn.transform;
         current.transform.position = 1*spawn.transform.position;
-        current.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
         current.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
         current.GetComponent<Rigidbody2D>().angularVelocity = 0;
         current.GetComponent<Rigidbody2D>().freezeRotation = true;
